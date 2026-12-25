@@ -22,9 +22,10 @@
 !
 !   ISIGN is an integer used to indicate the direction of the transform. It
 ! is minus one to indicate a forward transform (exponential sign is -) and plus
-! one to indicate an inverse transform (sign is +). The scale factor 1/(Nl*N2*...)
-! frequently seen in definitions of the Fourier transform must be applied by
-! the user.
+! one to indicate an inverse transform (sign is +). When ISIGN is not plus one,
+! the result is scaled by the factor 1/(Nl*N2*...) frequently seen in definitions
+! of the Fourier transform. When ISIGN is plus one, no scaling is applied and
+! the user must apply the scale factor if needed.
 !
 !   If the data being passed to FOURT are real (i.e., have zero imaginary
 ! parts), the integer IFORM should be set to zero. This will speed execution
