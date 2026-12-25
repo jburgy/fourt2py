@@ -1,4 +1,3 @@
-add_languages('fortran')
 add_project_arguments(
     '-pthread',
     '-Wno-unused-parameter',
@@ -16,9 +15,9 @@ add_project_arguments(
     '-Wno-maybe-uninitialized',
     language : 'fortran')
 
-fourt2py_source = custom_target('fourt2pymodule.c',
+fourt2py_source = custom_target('_fourtmodule.c',
     input : 'fourt.pyf',
-    output : 'fourt2pymodule.c',
+    output : '_fourtmodule.c',
     command: [py, '-m', 'numpy.f2py', '@INPUT@', '--build-dir', '@OUTDIR@'],
 )
 
@@ -27,11 +26,14 @@ incdir = run_command(py,
     check : true
 ).stdout().strip()
 
-py.extension_module('fourt2py',
+py.extension_module('_fourt',
     'FOURT.F',
     fourt2py_source,
     incdir / 'fortranobject.c',
     include_directories : include_directories(incdir),
     dependencies : [py.dependency(), dependency('numpy')],
+    subdir : 'fourt2py',
     install : true,
 )
+
+py.install_sources('fourt2py/__init__.py', subdir : 'fourt2py')
